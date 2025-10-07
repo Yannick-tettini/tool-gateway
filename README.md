@@ -1,4 +1,4 @@
-# tool-gateway
+# tool-gateway (v0.1.1)
 
 Passerelle HTTP minimaliste et sécurisée pour piloter des actions externes depuis n8n / ChatGPT.
 
@@ -13,10 +13,10 @@ Passerelle HTTP minimaliste et sécurisée pour piloter des actions externes dep
 - Espace d'écriture sandboxé via WRITE_ROOT
 - Timeout côté http_fetch
 
-## Déploiement sur Render (sans GitHub)
-1) Crée un nouveau Web Service et choisis 'Upload a .zip file'.
-2) Upload le ZIP de ce projet.
-3) Build Command: `npm install && npm run build`
+## Déploiement sur Render (GitHub)
+1) Crée un repo GitHub avec ces fichiers.
+2) Connecte Render à GitHub et choisis ce repo.
+3) Build Command: `npm install --include=dev && npm run build`
 4) Start Command: `npm start`
 5) Variables d'environnement:
 ```
@@ -27,24 +27,5 @@ PORT=8787
 ```
 6) Déploie puis vérifie `GET /health`.
 
-## Exemple d'appels
+> Note: `--include=dev` garantit l'installation des types TypeScript sur Render.
 
-### http_fetch
-POST /v1/http_fetch
-```json
-{
-  "url": "https://api.github.com",
-  "method": "GET",
-  "timeoutMs": 5000
-}
-```
-
-### write_file
-POST /v1/write_file
-```json
-{
-  "relativePath": "apis/github.json",
-  "content": "{\"hello\": \"world\"}",
-  "overwrite": true
-}
-```
